@@ -1,0 +1,53 @@
+# SuccessFactors Jobs Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the SuccessFactors Jobs Scraper Apify Actor. Exports public SAP SuccessFactors career-site vacancies as structured JSON with job_id, title, company, location, employment_type, requisition_id, posted_at, description, job_url, source, scraped_at, apply_url, valid_through, source_host and dedupe_key plus derived job_url_host, apply_host, job_url_slug, job_url_id, application_is_external, requisition_matches_job_id, has_description, description_chars, description_words, posted_date, posted_age_days, is_expired and run totals. Live sample run returned 3 SAP Careers rows on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/successfactors-jobs-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~successfactors-jobs-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.0015 per result ($1.50 per 1,000 results); Bronze $0.00135; Silver $0.001275; Gold $0.0012 ($1.20 per 1,000 from the Store page); Platinum $0.001125; Diamond $0.00105
+- Limits: searchUrls accepts up to 20 public SuccessFactors career-search URLs (default and prefill ["https://jobs.sap.com/search/?q=data"]); startUrls accepts optional search or single job detail URLs; query and country are optional text filters; postedLastDays is 0 to 3650; includeDescription defaults to true; maxResults is 1 to 1000 (schema default and prefill 3)
+- Source: reads public SAP SuccessFactors career-search and job detail pages over HTTP; SAP jobs.sap.com sits behind a Cloudflare challenge, so the Actor uses curl_cffi browser TLS impersonation with direct, datacenter proxy and residential proxy routes; no login, no employer API key
+- Behavior: follows up to 100 listing pages, reads HTML and JSON-LD JobPosting data, de-duplicates by job_id or job_url, applies query, country and postedLastDays filters, stops at maxResults; an empty run saves one no_results marker row and SUCCEEDS
+- Output: job_id, title, company, location, employment_type, requisition_id, posted_at, description, job_url, source, scraped_at, apply_url, valid_through, source_host, dedupe_key
+- Derived fields: job_url_host, apply_host, job_url_slug, job_url_id, application_is_external, requisition_matches_job_id, has_requisition_id, has_description, description_chars, description_words, has_posted_at, posted_date, posted_age_days, has_valid_through, valid_through_date, is_expired, records_returned, unique_job_ids, unique_companies, unique_locations, unique_source_hosts, with_description_count, with_requisition_id_count, with_posted_at_count, expired_count, external_apply_count
+- Last verified: 2026-12-17 against live actor dmfHcN8soryRPu6XA, build 1.0.16, live run mDD5kpYfMJV0eb9f7
+
+## Files
+
+- python/successfactors_jobs_cli.py: Python 3.9+ CLI, zero dependencies
+- node/successfactors_jobs_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real SAP Careers rows from live run mDD5kpYfMJV0eb9f7 on 2026-12-17
+- skills/successfactors-jobs-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, competing listings, source behavior and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"searchUrls":["https://jobs.sap.com/search/?q=data"],"query":"data","maxResults":3}
+
+## Output fields
+
+job_id, title, company, location, employment_type, requisition_id, posted_at, description, job_url, source, scraped_at, apply_url, valid_through, source_host, dedupe_key. The starter adds job_url_host, apply_host, job_url_slug, job_url_id, application_is_external, requisition_matches_job_id, has_requisition_id, has_description, description_chars, description_words, has_posted_at, posted_date, posted_age_days, has_valid_through, valid_through_date, is_expired, records_returned, unique_job_ids, unique_companies, unique_locations, unique_source_hosts, with_description_count, with_requisition_id_count, with_posted_at_count, expired_count and external_apply_count.
+
+## Example commands
+
+python3 python/successfactors_jobs_cli.py --query data --max-results 3 --output jobs.json --csv jobs.csv
+node node/successfactors_jobs_cli.mjs --search-url "https://jobs.sap.com/search/?q=engineer" --country Germany --posted-last-days 14 --max-results 10 --output jobs.json --csv jobs.csv
+python3 python/successfactors_jobs_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + max(1, maxResults) * $0.0015 at Free-plan prices and requests memory=512. With maxResults=3 the worst-case cap is $0.00455; maxResults=10 caps at $0.01505; maxResults=1000 caps at $1.50005. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+The Actor reads public career pages published for applicants and does not sign in to an employer HR system. https://jobs.sap.com/robots.txt and SAP legal pages answered HTTP 403 Cloudflare challenges to our probe host on 2026-12-17, so no robots permission claim is made for any employer site. Check each target career site's terms and robots rules plus SAP terms before redistributing rows. Keep job_url, apply_url, source_host, job_id, requisition_id and scraped_at with reused rows, and record the run ID and observation time.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/successfactors-jobs-scraper. Data source example: https://jobs.sap.com/. Independent MIT-licensed starter, not an official SAP, SuccessFactors or Apify product.

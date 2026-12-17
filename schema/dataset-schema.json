@@ -1,0 +1,92 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "job_id",
+          "title",
+          "company",
+          "location",
+          "employment_type",
+          "requisition_id",
+          "posted_at",
+          "description",
+          "job_url",
+          "source",
+          "scraped_at",
+          "dedupe_key",
+          "apply_url",
+          "valid_through",
+          "source_host"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "job_id": {
+            "label": "Job Id",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "employment_type": {
+            "label": "Employment Type",
+            "format": "text"
+          },
+          "requisition_id": {
+            "label": "Requisition Id",
+            "format": "text"
+          },
+          "posted_at": {
+            "label": "Posted At",
+            "format": "date"
+          },
+          "description": {
+            "label": "Description",
+            "format": "text"
+          },
+          "job_url": {
+            "label": "Job Url",
+            "format": "link"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          },
+          "dedupe_key": {
+            "label": "Dedupe Key",
+            "format": "text"
+          },
+          "apply_url": {
+            "label": "Apply Url",
+            "format": "link"
+          },
+          "valid_through": {
+            "label": "Valid Through",
+            "format": "date"
+          },
+          "source_host": {
+            "label": "Source Host",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

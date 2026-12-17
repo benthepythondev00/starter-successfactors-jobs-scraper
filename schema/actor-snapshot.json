@@ -1,0 +1,67 @@
+{
+  "actor": {
+    "id": "dmfHcN8soryRPu6XA",
+    "fullName": "benthepythondev/successfactors-jobs-scraper",
+    "title": "SuccessFactors Jobs Scraper - Public Career Data",
+    "url": "https://apify.com/benthepythondev/successfactors-jobs-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.0015,
+      "BRONZE": 0.00135,
+      "SILVER": 0.001275,
+      "GOLD": 0.0012,
+      "PLATINUM": 0.001125,
+      "DIAMOND": 0.00105
+    }
+  },
+  "storeOffer": "from $1.20 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "latestBuild": {
+    "buildId": "ANiNJ3qfXRBcIwSj6",
+    "buildNumber": "1.0.16",
+    "finishedAt": "2026-11-27T10:49:15.652Z",
+    "status": "SUCCEEDED"
+  },
+  "betaBuild": {
+    "buildId": "S72O0E6jkDQyjOsXf",
+    "buildNumber": "1.0.17",
+    "finishedAt": "2026-12-17T12:35:57.483Z",
+    "status": "SUCCEEDED"
+  },
+  "sampleRun": {
+    "runId": "mDD5kpYfMJV0eb9f7",
+    "datasetId": "XQHZNmrjO5HMzF3Lm",
+    "input": {
+      "searchUrls": [
+        "https://jobs.sap.com/search/?q=data"
+      ],
+      "query": "data",
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T12:26:13.127Z",
+    "finishedAt": "2026-12-17T12:26:33.565Z",
+    "status": "SUCCEEDED",
+    "buildId": "ANiNJ3qfXRBcIwSj6",
+    "buildNumber": "1.0.16",
+    "rows": 3,
+    "usageTotalUsd": 0.004114864062029455,
+    "chargedEventCounts": {
+      "apify-actor-start": 1,
+      "apify-default-dataset-item": 3
+    }
+  },
+  "verifiedAt": "2026-12-17"
+}

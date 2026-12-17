@@ -1,0 +1,77 @@
+{
+  "title": "SuccessFactors Jobs Scraper - Public Career Data Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchUrls": {
+      "title": "SuccessFactors search URLs",
+      "type": "array",
+      "description": "Public SuccessFactors career-search URLs with any filters already applied.",
+      "editor": "stringList",
+      "default": [
+        "https://jobs.sap.com/search/?q=data"
+      ],
+      "prefill": [
+        "https://jobs.sap.com/search/?q=data"
+      ],
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "string"
+      }
+    },
+    "startUrls": {
+      "title": "Start URLs (search or job detail)",
+      "type": "array",
+      "description": "Optional. Search URLs or single job detail URLs (containing /job/). Used together with the search URLs above.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "query": {
+      "title": "Post-filter keywords",
+      "type": "string",
+      "description": "Optional keywords. Sent to the career site search, or (single job URLs, classic sites) all words must appear in the job page.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "country": {
+      "title": "Country or location text",
+      "type": "string",
+      "description": "Optional. Keeps only jobs whose location text contains this value, for example Germany. Empty = off.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "postedLastDays": {
+      "title": "Posted in the last N days",
+      "type": "integer",
+      "description": "Optional. Keeps only jobs whose posted date is within the last N days. 0 = off. Jobs with no readable date are kept.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "includeDescription": {
+      "title": "Include descriptions",
+      "type": "boolean",
+      "description": "Include the clean public job description.",
+      "editor": "checkbox",
+      "default": true,
+      "prefill": true
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Maximum number of normalized records saved to the default dataset.",
+      "editor": "number",
+      "default": 3,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": []
+}
